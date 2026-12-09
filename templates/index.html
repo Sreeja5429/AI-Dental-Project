@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexDental AI - Clinical Diagnostics Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR PANEL -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-tooth pulse-icon"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>ApexDental <span>AI</span></h1>
+                    <p>Clinical Diagnostic Suite</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2><i class="fa-solid fa-circle-play"></i> PRESET SCANS</h2>
+                <div class="preset-grid">
+                    <button class="preset-btn" data-preset="/static/image1.png" data-filename="image1.png">
+                        <span class="preset-name">Cavity Scan</span>
+                        <span class="preset-desc">ResNet & YOLO Analysis</span>
+                    </button>
+                    <button class="preset-btn" data-preset="/static/image2.png" data-filename="image2.png">
+                        <span class="preset-name">Missing Tooth Scan</span>
+                        <span class="preset-desc">ResNet & YOLO Analysis</span>
+                    </button>
+                    <button class="preset-btn" data-preset="/static/image3.png" data-filename="image3.png">
+                        <span class="preset-name">Impacted Wisdom Teeth</span>
+                        <span class="preset-desc">ResNet & YOLO Analysis</span>
+                    </button>
+                    <button class="preset-btn" data-preset="/static/image4.png" data-filename="image4.png">
+                        <span class="preset-name">Supernumerary Teeth</span>
+                        <span class="preset-desc">ResNet & YOLO Analysis</span>
+                    </button>
+                    <button class="preset-btn" data-preset="/static/test.jpg" data-filename="test.jpg">
+                        <span class="preset-name">Default Test Scan</span>
+                        <span class="preset-desc">Original Test Image</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2><i class="fa-solid fa-upload"></i> UPLOAD NEW SCAN</h2>
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    <div class="upload-content">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <p class="upload-title">Drag & drop scan here</p>
+                        <p class="upload-subtitle">Supports PNG, JPG, JPEG</p>
+                        <button class="browse-btn" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section system-status">
+                <h2><i class="fa-solid fa-server"></i> MODEL PIPELINE STATUS</h2>
+                <div class="status-card">
+                    <div class="status-item">
+                        <span class="status-dot online"></span>
+                        <span class="status-label">ResNet-34 Classifier</span>
+                        <span class="status-badge">READY</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot online"></span>
+                        <span class="status-label">YOLOv8 Nano Detector</span>
+                        <span class="status-badge">READY</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>&copy; 2026 ApexDental AI Diagnostics</p>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEWPORT PANEL -->
+        <main class="viewport">
+            <header class="viewport-header">
+                <div class="header-title">
+                    <h2>Diagnostic Viewport</h2>
+                    <p>Real-time visual annotation and object detection overlay</p>
+                </div>
+                <div class="viewport-tabs">
+                    <button class="tab-btn active" id="tab-original"><i class="fa-regular fa-image"></i> Original Scan</button>
+                    <button class="tab-btn" id="tab-analyzed" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> AI Annotation Overlay</button>
+                </div>
+            </header>
+
+            <div class="viewer-container">
+                <!-- Laser line scan effect -->
+                <div class="scan-laser" id="scan-laser"></div>
+                
+                <!-- Welcome/Empty State -->
+                <div class="viewer-empty" id="viewer-empty">
+                    <i class="fa-solid fa-microscope empty-icon"></i>
+                    <h3>No Scan Loaded</h3>
+                    <p>Select a preset scan from the sidebar or upload a new patient X-ray to begin diagnostic analysis.</p>
+                </div>
+
+                <!-- Image display containers -->
+                <div class="image-wrapper hidden" id="image-wrapper">
+                    <img id="main-image" src="" alt="Dental Scan">
+                </div>
+            </div>
+
+            <div class="action-bar hidden" id="action-bar">
+                <button class="btn-analyze" id="btn-analyze">
+                    <i class="fa-solid fa-play"></i> Run AI Diagnostics
+                </button>
+            </div>
+        </main>
+
+        <!-- REPORT CARD PANEL -->
+        <aside class="report-panel">
+            <header class="report-header">
+                <h2>Clinical Analysis Report</h2>
+                <span class="report-date" id="report-date">Awaiting patient scan</span>
+            </header>
+
+            <div class="report-content" id="report-content-placeholder">
+                <div class="empty-report">
+                    <i class="fa-solid fa-file-medical"></i>
+                    <p>Report will generate automatically after running AI diagnostics on the scan.</p>
+                </div>
+            </div>
+
+            <div class="report-content hidden" id="report-content-data">
+                <!-- DIAGNOSTIC STATUS BADGE -->
+                <div class="result-card">
+                    <p class="section-title">PRIMARY DIAGNOSIS</p>
+                    <div class="diagnosis-badge-container">
+                        <span class="diagnosis-badge" id="diagnosis-badge">Unknown</span>
+                    </div>
+                </div>
+
+                <!-- AFFECTED TEETH BADGES -->
+                <div class="result-card">
+                    <p class="section-title">AFFECTED TEETH / LOCATIONS</p>
+                    <div id="teeth-badge-container" class="teeth-badge-container">
+                        <!-- Dynamically populated badges -->
+                    </div>
+                </div>
+
+                <!-- CONFIDENCE GAUGE & METRICS -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <p class="metric-label">ResNet Confidence</p>
+                        <div class="progress-ring-container">
+                            <svg class="progress-ring" width="100" height="100">
+                                <circle class="progress-ring__circle-bg" stroke="#1f293d" stroke-width="8" fill="transparent" r="40" cx="50" cy="50"/>
+                                <circle class="progress-ring__circle" id="confidence-circle" stroke="url(#gradient)" stroke-width="8" fill="transparent" r="40" cx="50" cy="50"/>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00f2fe" />
+                                        <stop offset="100%" stop-color="#4facfe" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <span class="progress-percentage" id="confidence-text">0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card yolo-card">
+                        <p class="metric-label">YOLO Detection</p>
+                        <span class="yolo-status" id="yolo-status">None</span>
+                        <p class="yolo-desc" id="yolo-desc">Objects found</p>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE TOOTH MAP -->
+                <div class="tooth-map-section">
+                    <p class="section-title">AFFECTED TOOTH MAPPING</p>
+                    <div class="tooth-map-container">
+                        <!-- Top Arch (Teeth 1-16) -->
+                        <div class="tooth-arch top-arch">
+                            <span class="arch-label">TOP</span>
+                            <div class="teeth-row">
+                                <div class="tooth-node" data-tooth="1">1</div>
+                                <div class="tooth-node" data-tooth="2">2</div>
+                                <div class="tooth-node" data-tooth="3">3</div>
+                                <div class="tooth-node" data-tooth="4">4</div>
+                                <div class="tooth-node" data-tooth="5">5</div>
+                                <div class="tooth-node" data-tooth="6">6</div>
+                                <div class="tooth-node" data-tooth="7">7</div>
+                                <div class="tooth-node" data-tooth="8">8</div>
+                                <div class="tooth-node" data-tooth="9">9</div>
+                                <div class="tooth-node" data-tooth="10">10</div>
+                                <div class="tooth-node" data-tooth="11">11</div>
+                                <div class="tooth-node" data-tooth="12">12</div>
+                                <div class="tooth-node" data-tooth="13">13</div>
+                                <div class="tooth-node" data-tooth="14">14</div>
+                                <div class="tooth-node" data-tooth="15">15</div>
+                                <div class="tooth-node" data-tooth="16">16</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bottom Arch (Teeth 17-32) -->
+                        <div class="tooth-arch bottom-arch">
+                            <span class="arch-label">BOTTOM</span>
+                            <div class="teeth-row">
+                                <div class="tooth-node" data-tooth="32">32</div>
+                                <div class="tooth-node" data-tooth="31">31</div>
+                                <div class="tooth-node" data-tooth="30">30</div>
+                                <div class="tooth-node" data-tooth="29">29</div>
+                                <div class="tooth-node" data-tooth="28">28</div>
+                                <div class="tooth-node" data-tooth="27">27</div>
+                                <div class="tooth-node" data-tooth="26">26</div>
+                                <div class="tooth-node" data-tooth="25">25</div>
+                                <div class="tooth-node" data-tooth="24">24</div>
+                                <div class="tooth-node" data-tooth="23">23</div>
+                                <div class="tooth-node" data-tooth="22">22</div>
+                                <div class="tooth-node" data-tooth="21">21</div>
+                                <div class="tooth-node" data-tooth="20">20</div>
+                                <div class="tooth-node" data-tooth="19">19</div>
+                                <div class="tooth-node" data-tooth="18">18</div>
+                                <div class="tooth-node" data-tooth="17">17</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLINICAL CLINICAL NOTES -->
+                <div class="clinical-notes-card">
+                    <p class="section-title"><i class="fa-solid fa-stethoscope"></i> CLINICAL RECOMMENDATIONS</p>
+                    <div class="notes-text" id="clinical-notes">
+                        Select a scan and run analysis.
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- Client Javascript -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

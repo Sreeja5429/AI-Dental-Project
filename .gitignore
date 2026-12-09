@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables & local secrets
+.env
+.env.*
+
+# Runtime uploads & generated diagnostic outputs
+uploads/*
+!uploads/.gitkeep
+static/result.jpg
+static/test_seg.jpg
+Dental_Report.txt
+
+# Ultralytics training & export outputs
+runs/
+*.onnx
+*.engine
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
